@@ -85,12 +85,15 @@ jobs:
     - name: Build
       run: hugo --minify
     - name: Backblaze B2 Sync
-      uses: earendildev/backblaze-b2-action@v0.2.0
-      env:
-        SOURCE_DIR: './public'
-        B2_BUCKET_PATH: 'b2://${{ secrets.B2_BUCKET }}/'
-        B2_APPKEY_ID: ${{ secrets.B2_APPKEY_ID }}
-        B2_APPKEY: ${{ secrets.B2_APPKEY }}
+      uses: backblaze-labs/b2-action@v1.2.0
+      with:
+        action: sync
+        application-key-id: ${{ secrets.B2_APPKEY_ID }}
+        application-key: ${{ secrets.B2_APPKEY }}
+        bucket: ${{ secrets.B2_BUCKET }}
+        source: ./public
+        direction: up
+        keep-mode: delete
 ```
 
 #### Configure Cloudflare Workers to handle the requests
