@@ -1,0 +1,8 @@
+- ## Ansible config
+	- Use docker, podman would be buggy
+	-
+	- Separate playbook for server and worker nodes
+	-
+	- creating worker keys https://concourse-ci.org/concourse-generate-key.html
+		- just use ssh-keygen to generate keys in ansible and share with worker nodes
+	-
