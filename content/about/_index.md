@@ -6,7 +6,6 @@ categories: ["about"]
 comments: false
 slug: ""
 tags: ["about"]
-title: "About"
 showpagemeta: false
 ---
 

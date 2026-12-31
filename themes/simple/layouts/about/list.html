@@ -1,12 +1,11 @@
 {{- define "main" -}}
-<main class="content">
+<main id="main-content" class="content">
     <article>
         <header>
-            <h1>{{.Title}}</h1>
+            <p class="eyebrow">About</p>
+            <h1>{{ .Title }}</h1>
         </header>
-        <section class="about-content">
-            {{.Content}}
-        </section>
+        <section class="about-content">{{ .Content }}</section>
     </article>
     {{- partial "about-nav.html" . -}}
 </main>

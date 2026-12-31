@@ -1,8 +1,12 @@
 {{- define "main" -}}
-<main class="content">
+<main id="main-content" class="content">
     <article>
-        <h1>{{ .Title }}</h1>
-        {{ .Content }}
+        <header>
+            <p class="eyebrow">Notes &amp; ideas</p>
+            <h1>{{ .Title }}</h1>
+        </header>
+        <section class="about-content">{{ .Content }}</section>
     </article>
+    {{- partial "blog-nav.html" . -}}
 </main>
 {{ end }}

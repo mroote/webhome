@@ -3,7 +3,7 @@ description = "Simple theme for roote.ca homepage"
 homepage = "http://roote.ca/"
 tags = []
 features = []
-min_version = "0.78.0"
+min_version = "0.172.4"
 
 [author]
   name = "Mitch Roote"

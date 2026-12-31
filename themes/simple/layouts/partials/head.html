@@ -1,18 +1,10 @@
-<head lang=en>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta 
-        name="description"
-        content="{{ .Site.Params.siteDescription }}"
-    />
-    <title>
-        {{ .Title }} - Mitch Roote
-    </title>
-
-    {{ $water_dark_css := resources.Get "static/css/water.dark.css" | minify | fingerprint }}
-    <link as="style" rel="preload" href="{{ $water_dark_css.RelPermalink }}" integrity="{{ $water_dark_css.Data.Integrity }}" />
-    <link rel="stylesheet" id="js-startup-stylesheet" href="{{ $water_dark_css.RelPermalink }}"/>
-    {{ $base_css := resources.Get "static/css/base.scss" | resources.ToCSS | minify | fingerprint }}
-    <link as="style" rel="preload" href="{{ $base_css.RelPermalink }}" integrity="{{ $base_css.Data.Integrity }}" />
-    <link rel="stylesheet" href="{{ $base_css.RelPermalink }}" />
+    <meta name="description" content="{{ site.Params.siteDescription }}">
+    <meta name="theme-color" content="#0b0f14">
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+    {{ $baseCSS := resources.Get "static/css/base.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $baseCSS.RelPermalink }}" integrity="{{ $baseCSS.Data.Integrity }}" crossorigin="anonymous">
 </head>

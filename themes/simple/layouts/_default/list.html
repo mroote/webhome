@@ -1,0 +1,18 @@
+{{- define "main" -}}
+<main id="main-content" class="content">
+    <header>
+        <p class="eyebrow">{{ .Section | humanize }}</p>
+        <h1>{{ .Title }}</h1>
+    </header>
+    <article class="about-content">{{ .Content }}</article>
+    {{ if .Pages }}
+    <nav class="page-list" aria-label="Pages in {{ .Title }}">
+        <ul>
+            {{ range .Pages }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+        </ul>
+    </nav>
+    {{ end }}
+</main>
+{{ end }}

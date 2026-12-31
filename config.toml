@@ -1,6 +1,42 @@
-languageCode = "en-us"
+baseURL = "https://roote.ca/"
+locale = "en-US"
 title = "Mitch Roote"
 theme = "simple"
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "content/face.jpg"
+    target = "assets/images/face.jpg"
+    disableWatch = true
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    style = "monokai"
+  [markup.goldmark]
+    [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
 
 [menu]
   [[menu.main]]
@@ -13,25 +49,27 @@ theme = "simple"
     url = "/about/"
     weight = -100
   [[menu.main]]
+    identifier = "blog"
+    name = "Blog"
+    url = "/blog/"
+    weight = -100
+  [[menu.main]]
     identifier = "contact"
     name = "Contact"
     url = "/contact/"
-    weight = -100
+    weight = -90
 
   [[menu.external]]
     name = "github"
     url = "https://github.com/mroote"
-    pre = "<i data-feather='github'></i>"
     weight = 100
   [[menu.external]]
     name = "linkedin"
     url = "https://www.linkedin.com/in/mitchroote/"
-    pre = "<i data-feather='linkedin'></i>"
     weight = 110
   [[menu.external]]
     name = "cults3d"
     url = "https://cults3d.com/en/users/rootech3d"
-    pre = "<i data-feather='layers'></i>"
     weight = 120
 
   [[menu.about]]
@@ -53,4 +91,4 @@ theme = "simple"
 
 [params]
   siteDescription = "Homepage for Mitch Roote"
-  copyrighthtml = "© 2022 Mitch Roote"
+  copyrighthtml = "© 2026 Mitch Roote"

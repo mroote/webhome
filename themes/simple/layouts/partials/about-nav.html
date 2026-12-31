@@ -1,26 +1,18 @@
-<nav class="about-footer-nav">
+<nav class="about-footer-nav" aria-label="About navigation">
     <div class="about-footer-pages">
-        <a href={{with .Prev}}{{.Permalink}}{{end}}>{{with .Prev}}<< {{.RelPermalink}}{{end}}</a>
-        <a href={{with .Next}}{{.Permalink}}{{end}}>{{with .Next}}{{.RelPermalink}} >>{{end}}</a>
+        {{ with .Prev }}<a href="{{ .RelPermalink }}" rel="prev">← {{ .Title }}</a>{{ end }}
+        {{ with .Next }}<a href="{{ .RelPermalink }}" rel="next">{{ .Title }} →</a>{{ end }}
     </div>
     <ul id="about-page-menu">
-    {{ $currentPage := . }}
-    {{ range .Site.Menus.about }}
-        <li>
-            <a href="{{ .URL }}">
-                {{ .Pre }}
-                <span>{{ .Name }}</span>
-            </a>
-        </li>
-    {{ end }}
+        {{ range site.Menus.about }}
+        <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+        {{ end }}
     </ul>
     {{ if .RegularPages }}
-    <ul id="about-page-list">
-    {{ range .RegularPages }}
-        <li>
-            <a href="{{.Permalink}}">{{ .Title }}</a>
-        </li>
-    {{ end }}
+    <ul id="about-page-list" class="page-list">
+        {{ range .RegularPages }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
     </ul>
     {{ end }}
 </nav>

@@ -1,0 +1,13 @@
+{{- $image := .Page.Resources.GetMatch .Destination -}}
+{{- if .IsBlock -}}
+<figure>
+    {{- if $image -}}
+    <img src="{{ $image.RelPermalink }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $image.Width }} width="{{ . }}"{{ end }}{{ with $image.Height }} height="{{ . }}"{{ end }} loading="eager" decoding="async">
+    {{- else -}}
+    <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="eager" decoding="async">
+    {{- end -}}
+    {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="eager" decoding="async">
+{{- end -}}

@@ -1,0 +1,19 @@
+<nav class="blog-footer-nav page-list" aria-label="Blog posts">
+    {{ $paginator := .Paginate (where .Pages "Type" "blog") }}
+    <ul>
+        {{ range $paginator.Pages }}
+        <li>
+            <a href="{{ .RelPermalink }}">
+                <span>{{ .Title }}</span>
+                <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            </a>
+        </li>
+        {{ end }}
+    </ul>
+    {{ if gt $paginator.TotalPages 1 }}
+    <div class="about-footer-pages">
+        {{ with $paginator.Prev }}<a href="{{ .URL }}" rel="prev">← Newer posts</a>{{ end }}
+        {{ with $paginator.Next }}<a href="{{ .URL }}" rel="next">Older posts →</a>{{ end }}
+    </div>
+    {{ end }}
+</nav>

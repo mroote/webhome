@@ -42,7 +42,6 @@ Start building sites …
 Total in 53 ms
 ```
 
-<br />
 
 #### Using Github Actions to automatically upload the website files
 
@@ -93,7 +92,6 @@ jobs:
         B2_APPKEY_ID: ${{ secrets.B2_APPKEY_ID }}
         B2_APPKEY: ${{ secrets.B2_APPKEY }}
 ```
-<br />
 
 #### Configure Cloudflare Workers to handle the requests
 

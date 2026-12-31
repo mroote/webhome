@@ -1,7 +1,21 @@
-{{ $particles := resources.Get "static/js/particles.js" | minify | fingerprint }}
-<script src="{{ $particles.RelPermalink }}" integrity="{{ $particles.Data.Integrity | safeHTMLAttr }}" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/feather-icons"></script>
-<script type="text/javascript">
-    const themeToggle = document.getElementById('theme-toggle');
-    feather.replace()
-</script>
+{{ if .IsHome }}
+    {{ $particles := resources.Get "static/js/particles.js" | minify | fingerprint }}
+    <script src="{{ $particles.RelPermalink }}" integrity="{{ $particles.Data.Integrity }}" crossorigin="anonymous" defer></script>
+    <script defer>
+        window.addEventListener('DOMContentLoaded', function () {
+            if (!document.querySelector('.background') || window.matchMedia('(max-width: 48rem), (prefers-reduced-motion: reduce)').matches) return;
+            Particles.init({
+                selector: '.background',
+                maxParticles: 55,
+                sizeVariations: 2,
+                speed: 0.12,
+                color: '#7dd3c7',
+                connectParticles: true,
+                minDistance: 150,
+                responsive: [
+                    { breakpoint: 700, options: { maxParticles: 24, connectParticles: false } }
+                ]
+            });
+        });
+    </script>
+{{ end }}

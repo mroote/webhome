@@ -1,29 +1,76 @@
 {{- define "main" -}}
-<main class="content">
-    <h1 data-text="{{ .Title }}" > {{ .Title }}</h1>
-    <article id="homepage">
-        {{ .Content }}
-    </article>
-    <div class="homepage-logos">
-        {{ range .Site.Menus.external }}
-            <a href="{{ .URL }}" target="_blank">
-            {{ .Pre }}
-            </a>
-        {{ end }}
-    </div>
-    <div class="homepage-menu">
-        <ul>
-            {{ $currentPage := . }}
-            {{ range .Site.Menus.main }}
-            <li>
-                <a href="{{ .URL }}">
-                    {{ .Pre }}
-                    <span>{{ .Name }}</span>
-                </a>
-            </li>
+<main id="main-content" class="content home">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="home-backdrop" aria-hidden="true">
+            <canvas class="background"></canvas>
+        </div>
+        <div class="hero-copy">
+            <p class="eyebrow">Projects, writing &amp; experiments</p>
+            <h1 id="hero-title">{{ site.Title }}<span>.</span></h1>
+            <article id="homepage" class="hero-intro">
+                {{ .Content }}
+            </article>
+            <div class="hero-actions">
+                <a class="button button-primary" href="{{ "/about/" | relURL }}">More about me {{ partial "icons.html" (dict "name" "arrow") }}</a>
+                <a class="button button-secondary" href="{{ "/blog/" | relURL }}">Read the blog</a>
+                <div class="social-links" aria-label="Social links">
+                    {{ range site.Menus.external }}
+                    <a href="{{ .URL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .Name }}" title="{{ .Name }}">
+                        {{ partial "icons.html" (dict "name" (cond (eq .Name "cults3d") "layers" .Name)) }}
+                    </a>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+        {{ with .Params.portrait }}
+            {{ $portrait := resources.Get (printf "images/%s" .) | fingerprint }}
+            {{ with $portrait }}
+            <figure class="hero-portrait">
+                <div class="portrait-frame">
+                    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.portraitAlt | default "Portrait of Mitch Roote" }}" fetchpriority="high" decoding="async">
+                </div>
+                <figcaption><span>Mitch Roote</span><span>Ontario, Canada</span></figcaption>
+            </figure>
             {{ end }}
-        </ul>
-    </div>
-    <canvas class="background"></canvas>
+        {{ end }}
+    </section>
+
+    <section class="home-section" aria-labelledby="explore-title">
+        <div class="section-heading">
+            <h2 id="explore-title">Explore the site</h2>
+            <p>Start somewhere</p>
+        </div>
+        <nav class="homepage-menu" aria-label="Homepage navigation">
+            <ul>
+                {{ range $index, $item := site.Menus.main }}
+                    {{ if ne $item.Name "Home" }}
+                    <li>
+                        <a href="{{ $item.URL | relURL }}">
+                            <span class="card-number">{{ printf "%02d" $index }}</span>
+                            <span>
+                                <span class="card-title">{{ $item.Name }}</span>
+                                <span class="card-description">{{ cond (eq $item.Name "About") "Background, projects and tutorials" (cond (eq $item.Name "Blog") "Notes, ideas and things I’m learning" "Get in touch or say hello") }}</span>
+                            </span>
+                        </a>
+                    </li>
+                    {{ end }}
+                {{ end }}
+            </ul>
+        </nav>
+    </section>
+
+    {{ $posts := where site.RegularPages "Section" "blog" }}
+    {{ with index $posts 0 }}
+    <section class="home-section home-note" aria-labelledby="latest-post-title">
+        <div>
+            <p class="eyebrow">Latest from the blog</p>
+            <h2 id="latest-post-title">{{ .Title }}</h2>
+        </div>
+        <div>
+            <p>{{ .Summary | plainify | truncate 180 }}</p>
+            <a href="{{ .RelPermalink }}">Read the post <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+    {{ end }}
 </main>
 {{ end }}

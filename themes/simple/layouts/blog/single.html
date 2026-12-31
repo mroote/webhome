@@ -1,8 +1,16 @@
 {{- define "main" -}}
-<main class="content">
-    <article>
-        <h1>{{ .Title }}</h1>
+<main id="main-content" class="content">
+    <article class="about-content">
+        <header>
+            <p class="eyebrow">Blog</p>
+            <h1>{{ .Title }}</h1>
+            {{ with .PublishDate }}<h5><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time></h5>{{ end }}
+        </header>
         {{ .Content }}
     </article>
+    <nav class="blog-footer-pages" aria-label="Adjacent posts">
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">← {{ .Title }}</a>{{ end }}
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next">{{ .Title }} →</a>{{ end }}
+    </nav>
 </main>
 {{ end }}

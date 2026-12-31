@@ -1,13 +1,12 @@
 {{- define "main" -}}
-<main class="content">
+<main id="main-content" class="content">
     <article class="about-content">
         <header>
-            <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
-            <h5>{{ .PublishDate | dateFormat "Monday, Jan, 2, 2006" }}</h5>
+            <p class="eyebrow">About</p>
+            <h1>{{ .Title }}</h1>
+            {{ with .PublishDate }}<h5><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time></h5>{{ end }}
         </header>
-        <section class="about-content">
-            {{ .Content }}
-        </section>
+        <section class="about-content">{{ .Content }}</section>
     </article>
     {{- partial "about-nav.html" . -}}
 </main>

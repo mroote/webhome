@@ -1,11 +1,15 @@
-<footer>
-    {{ $tuxLogo := resources.Get "static/img/tux.png" | fingerprint }}
-    <div class="footer-logo">
-    <img class="text-center img-invert" src="{{ $tuxLogo.RelPermalink }}">
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            {{ $tuxLogo := resources.Get "static/img/tux.png" | fingerprint }}
+            <img class="img-invert" src="{{ $tuxLogo.RelPermalink }}" width="28" height="28" alt="" loading="eager">
+            <span>Built with Hugo &amp; Linux</span>
+        </div>
+        {{ if site.Params.copyrighthtml }}
+        <div class="footer-text-center">
+            <p>{{ site.Params.copyrighthtml | safeHTML }}</p>
+        </div>
+        {{ end }}
+        <span class="footer-note">Ontario, Canada</span>
     </div>
-    {{ if .Site.Params.copyrighthtml }}
-    <div class="footer-text-center">
-        <h4>{{.Site.Params.copyrighthtml | safeHTML}}</h4>
-    </div>
-    {{ end }}
 </footer>

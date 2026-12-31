@@ -1,16 +1,10 @@
-<!DOCTYPE html>
-<html>
-    {{- partial "head.html" . -}}
-    <body>
-        {{- partial "header.html" -}}
-        <main class="content">
-            <p>These are not the droids you're looking for...</p>
-            <p>
-                <script>
-                    document.write('<a href="' + document.referrer + '"> Back</a>');
-                </script>
-            </p>
-        </main>
-        {{- partial "footer.html" . -}}
-    </body>
-</html>
+{{- define "main" -}}
+<main id="main-content" class="content">
+    <section class="error-page">
+        <p class="eyebrow">404 · Page not found</p>
+        <h1>These are not the droids you’re looking for.</h1>
+        <p>The page may have moved, or the link may be out of date.</p>
+        <a class="button button-primary" href="{{ "/" | relURL }}">Back to the homepage</a>
+    </section>
+</main>
+{{ end }}
